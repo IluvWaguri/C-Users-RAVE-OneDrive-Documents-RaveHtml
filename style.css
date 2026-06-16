@@ -1,0 +1,792 @@
+/* ==========================================================================
+   GREENWOOD HIGH SCHOOL - CORE STYLESHEET
+   ========================================================================== */
+
+/* --- Design Tokens & Reset --- */
+:root {
+    --primary-blue: #002B8F;
+    --accent-yellow: #FFD700;
+    --light-gray: #E5E5E5;
+    --white: #FFFFFF;
+    --black: #000000;
+    --card-bg-gray: #F2F2F2;
+    --font-heading: 'Times New Roman', Times, serif;
+    --font-body: Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--black);
+    background-color: var(--white);
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Shared Navigation Header --- */
+.site-header {
+    background-color: var(--white);
+    border-bottom: 4px solid var(--accent-yellow);
+    padding: 10px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.logo-placeholder {
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-yellow);
+    border: 2px solid var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    color: var(--primary-blue);
+    font-size: 1.2rem;
+}
+
+.school-name {
+    font-family: var(--font-heading);
+    color: var(--black);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--black);
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav .active-link {
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+/* --- Hero Section Structural Layout --- */
+.hero-banner {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-banner h1 {
+    font-family: var(--font-heading);
+    color: var(--accent-yellow);
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.hero-banner p {
+    font-size: 1.4rem;
+    font-weight: normal;
+}
+
+/* --- Main Content Envelope --- */
+.content-wrapper {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* --- Shared Form Fields & Component Elements --- */
+.form-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #A0A0A0;
+    border-radius: 15px;
+    background-color: var(--white);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* --- Shared Navigation Footer --- */
+.site-footer {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 20px 40px;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left h4 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.footer-left p {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+}
+
+.footer-right {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--accent-yellow);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--accent-yellow);
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   PAGE SPECIFIC RENDERING TARGETS
+   ========================================================================== */
+
+/* --- Page 1: Home Screen Properties --- */
+.action-bar-home {
+    background-color: var(--light-gray);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-pill {
+    display: inline-block;
+    background-color: var(--accent-yellow);
+    color: var(--primary-blue);
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    border: none;
+    min-width: 320px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-pill:hover {
+    background-color: #E6C200;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.checklist-block h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.steps-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.step-item {
+    flex: 1;
+    text-align: center;
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px auto;
+    border: 2px solid var(--black);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.step-item p {
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.deadline-card {
+    background-color: var(--card-bg-gray);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.deadline-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.deadline-body {
+    padding: 20px;
+}
+
+.calendar-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #D0D0D0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.calendar-day {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #505050;
+    text-transform: uppercase;
+}
+
+.deadline-event {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.calendar-icon-mini {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--black);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.event-details p {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.event-details span {
+    font-size: 0.85rem;
+    color: #606060;
+}
+
+/* --- Page 2: Admission Overview Properties --- */
+.admission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+}
+
+.overview-card {
+    background-color: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 480px;
+}
+
+.card-title-group {
+    margin-bottom: 25px;
+}
+
+.card-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.card-icon-title span {
+    font-size: 1.6rem;
+}
+
+.card-icon-title h2 {
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent-yellow);
+    -webkit-text-stroke: 1px #C0A000; /* Subtle edge definition if needed */
+}
+
+.card-subtitle {
+    font-size: 0.95rem;
+    color: #505050;
+    margin-bottom: 15px;
+}
+
+.dates-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.dates-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.btn-card-action {
+    display: block;
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    text-transform: uppercase;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: auto;
+    transition: background-color 0.2s ease;
+}
+
+.btn-card-action:hover {
+    background-color: #001F66;
+}
+
+.program-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: start;
+}
+
+.program-thumb {
+    width: 120px;
+    height: 75px;
+    background-color: #333;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.program-info h3 {
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.program-info p {
+    font-size: 0.8rem;
+    color: #404040;
+    margin-top: 2px;
+}
+
+/* --- Page 3: Enrollment Process Layout --- */
+.enrollment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.process-col-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.process-col-header .icon-mini {
+    font-size: 1.2rem;
+}
+
+/* Column 1 Card */
+.account-creation-box {
+    border: 3px solid var(--primary-blue);
+    border-radius: 16px;
+    padding: 20px;
+    background-color: var(--white);
+}
+
+.box-title-inner {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.btn-form-submit {
+    width: 100%;
+    background-color: var(--primary-blue);
+    color: var(--accent-yellow);
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-transform: capitalize;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Column 2 Card */
+.form-panel {
+    background-color: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.panel-header-blue {
+    background-color: #5C76B7;
+    color: var(--white);
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.panel-body-form {
+    padding: 15px;
+}
+
+.form-row-twin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Column 3 Card */
+.review-panel {
+    background-color: var(--card-bg-gray);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.review-panel h3 {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #404040;
+    margin-bottom: 15px;
+}
+
+.upload-dropzone {
+    background-color: var(--white);
+    border: 2px dashed #A0A0A0;
+    border-radius: 8px;
+    padding: 25px 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.upload-icon {
+    font-size: 1.8rem;
+    color: #808080;
+    margin-bottom: 5px;
+}
+
+.upload-dropzone p {
+    font-size: 0.75rem;
+    color: #A0A0A0;
+    font-weight: bold;
+}
+
+.btn-upload-stub {
+    display: inline-block;
+    background-color: var(--accent-yellow);
+    color: var(--black);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 5px 25px;
+    border-radius: 15px;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.checklist-verify {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.checklist-verify li {
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.checklist-verify span {
+    color: #008000;
+}
+
+.tracker-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 10px 0;
+}
+
+.tracker-timeline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #C0C0C0;
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.timeline-dot {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+.dot {
+    width: 100%;
+    max-width: 12px;
+    height: 12px;
+    background-color: #A0A0A0;
+    border-radius: 50%;
+    margin-bottom: 4px;
+}
+
+.timeline-dot.active .dot {
+    background-color: var(--accent-yellow);
+    border: 2px solid var(--primary-blue);
+}
+
+.timeline-dot span {
+    font-size: 0.6rem;
+    font-weight: bold;
+    color: #606060;
+}
+
+/* --- Page 4: Login Portal Layout --- */
+.login-bg-section {
+    background-color: #333;
+    background-image: linear-gradient(rgba(0,43,143,0.35), rgba(0,43,143,0.35)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 520px;
+}
+
+.login-window-card {
+    background-color: var(--white);
+    border: 6px solid var(--primary-blue);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-window-card .logo-placeholder {
+    margin: 0 auto 25px auto;
+    width: 60px;
+    height: 60px;
+}
+
+.login-form-box {
+    text-align: left;
+}
+
+.forgot-pass-link {
+    display: block;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #4A90E2;
+    text-decoration: none;
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+.forgot-pass-link:hover {
+    text-decoration: underline;
+}
+
+.btn-login-action {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    margin: 0 auto;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT BREAKPOINTS
+   ========================================================================== */
+
+/* --- Tablet / Legacy Screens (1024px) --- */
+@media (max-width: 1024px) {
+    .home-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .admission-grid {
+        grid-template-columns: 1fr;
+    }
+    .enrollment-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .overview-card {
+        min-height: auto;
+    }
+}
+
+/* --- Mobile Horizontal / Phablet (768px) --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .action-bar-home {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    .btn-pill {
+        width: 100%;
+        min-width: 0;
+    }
+    .steps-row {
+        flex-direction: column;
+        gap: 25px;
+    }
+}
+
+/* --- Mobile Vertical Portrait (480px) --- */
+@media (max-width: 480px) {
+    .site-header {
+        padding: 10px 15px;
+    }
+    .main-nav ul {
+        gap: 8px;
+    }
+    .main-nav a {
+        font-size: 0.75rem;
+    }
+    .hero-banner h1 {
+        font-size: 1.8rem;
+    }
+    .hero-banner p {
+        font-size: 1.1rem;
+    }
+    .content-wrapper {
+        padding: 20px 15px;
+    }
+    .form-row-twin {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    .program-item {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+}
